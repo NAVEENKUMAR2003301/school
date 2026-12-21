@@ -3,9 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Icon } from "./Icons.jsx";
 import Avatar from "./Avatar.jsx";
 
-/**
- * Measure an image file's natural dimensions without uploading.
- */
 function getImageDimensions(file) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -22,13 +19,6 @@ function getImageDimensions(file) {
   });
 }
 
-/**
- * ImageUpload — reusable Cloudinary uploader with preview & animations.
- *
- * Accepts ANY resolution and ANY aspect ratio.
- * Validates: format, size (max 10 MB), min resolution (100×100).
- * Preview shows exactly how the image will be cropped (object-cover).
- */
 export default function ImageUpload({
   currentUrl = "",
   name = "",
@@ -45,7 +35,7 @@ export default function ImageUpload({
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [dragOver, setDragOver] = useState(false);
-  const [meta, setMeta] = useState(null); // { width, height } of picked file
+  const [meta, setMeta] = useState(null);
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -57,10 +47,6 @@ export default function ImageUpload({
     return () => clearInterval(id);
   }, [uploading]);
 
-  /**
-   * Validate the picked file.
-   * Returns an error string, or "" if it's OK.
-   */
   const validate = async (file) => {
     if (!file) return labels.errorGeneric || "No file";
     if (!file.type.startsWith("image/"))
@@ -71,16 +57,14 @@ export default function ImageUpload({
     if (file.type === "image/svg+xml")
       return labels.errorSvg || "SVG not supported (use JPG, PNG, or WebP)";
 
-    if (file.size > 10 * 1024 * 1024)
-      return labels.errorSize || "Max 10 MB";
+    // Vercel Hobby body limit is 4.5 MB → cap at 4 MB
+    if (file.size > 4 * 1024 * 1024)
+      return labels.errorSize || "Max 4 MB";
 
-    // HEIC / HEIF (iPhone) — browsers can't decode these for preview,
-    // but Cloudinary converts them fine on the server.
     if (file.type === "image/heic" || file.type === "image/heif") {
-      return ""; // skip preview, let server handle it
+      return "";
     }
 
-    // Everything else: check dimensions
     try {
       const { width, height } = await getImageDimensions(file);
       if (width < 100 || height < 100) {
@@ -104,7 +88,6 @@ export default function ImageUpload({
     }
 
     setError("");
-    // HEIC can't render in <img>, skip preview for those
     if (file.type === "image/heic" || file.type === "image/heif") {
       setPreview(null);
     } else {
@@ -164,7 +147,6 @@ export default function ImageUpload({
 
   return (
     <div className="flex flex-col items-center gap-2">
-      {/* Drop zone / preview */}
       <motion.div
         onDragOver={(e) => {
           e.preventDefault();
@@ -181,7 +163,6 @@ export default function ImageUpload({
             : ""
         }`}
       >
-        {/* Main image / initials */}
         {showUrl ? (
           <motion.img
             key={showUrl}
@@ -201,7 +182,6 @@ export default function ImageUpload({
           />
         )}
 
-        {/* Hover overlay */}
         <AnimatePresence>
           {!uploading && !disabled && (
             <motion.div
@@ -216,7 +196,6 @@ export default function ImageUpload({
           )}
         </AnimatePresence>
 
-        {/* Upload progress ring */}
         <AnimatePresence>
           {uploading && (
             <motion.div
@@ -255,7 +234,6 @@ export default function ImageUpload({
           )}
         </AnimatePresence>
 
-        {/* Success burst */}
         <AnimatePresence>
           {success && (
             <motion.div
@@ -275,7 +253,6 @@ export default function ImageUpload({
           )}
         </AnimatePresence>
 
-        {/* Error badge */}
         {error && (
           <motion.div
             animate={{ x: [-6, 6, -6, 6, 0] }}
@@ -286,7 +263,6 @@ export default function ImageUpload({
           </motion.div>
         )}
 
-        {/* Remove button */}
         <AnimatePresence>
           {showUrl && !uploading && !disabled && (
             <motion.button
@@ -316,7 +292,6 @@ export default function ImageUpload({
         className="hidden"
       />
 
-      {/* Caption */}
       <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
         {uploading
           ? labels.uploading || "Uploading…"
@@ -329,7 +304,6 @@ export default function ImageUpload({
           : labels.drop || "Tap or drop image"}
       </p>
 
-      {/* Meta info — original dimensions */}
       {meta && !uploading && !error && (
         <p className="text-[10px] text-slate-400 dark:text-slate-500">
           {meta.width}×{meta.height} → will be cropped to 400×400
