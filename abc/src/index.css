@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────
+   ⚠️ CRITICAL: make Tailwind's `dark:` variant follow a class
+   on <html> instead of only following prefers-color-scheme.
+   Without this line, the theme toggle in AppContext does nothing.
+   ─────────────────────────────────────────────────────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Base ─────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Native form controls (date picker, select, scrollbar) follow theme */
+input[type="date"],
+select {
+  color-scheme: inherit;
+}
+
+/* Subtle page transition on theme flip */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+}
+
+/* Selection color adapts to theme */
+::selection {
+  background: rgb(99 102 241 / 0.25);
+  color: inherit;
+}
+.dark ::selection {
+  background: rgb(129 140 248 / 0.35);
+}
+
+/* Dark-mode scrollbar (WebKit) */
+.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgb(15 23 42);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgb(51 65 85);
+  border-radius: 5px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgb(71 85 105);
+}
+
+/* Disable number input spinners — cleaner for roll numbers */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ── Animation keyframes ──────────────────────────────────── */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.75; }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}

@@ -1,0 +1,306 @@
+export const dict = {
+  // ═══════════════════════════════════════════════════════════
+  //  ENGLISH
+  // ═══════════════════════════════════════════════════════════
+  en: {
+    // ── Navigation / common ─────────────────────────────────
+    home: "Home",
+    attendance: "Attendance",
+    setup: "Setup",
+    heart: "Heart of the School",
+    logout: "Logout",
+    signIn: "Sign In",
+    save: "Save",
+    cancel: "Cancel",
+    loading: "Loading…",
+    backToClasses: "Back to classes",
+    lockExit: "Lock & exit",
+    setupLink: "Setup passwords",
+    open: "Open",
+    locked: "Locked",
+    optional: "(optional)",
+
+    // ── Auth ────────────────────────────────────────────────
+    password: "Password",
+    enterPassword: "Enter password",
+    unlock: "Unlock",
+    wrongPassword: "Incorrect password",
+    classLogin: "Class login",
+    classLoginSub: "Enter your class password to continue",
+    currentPassword: "Current password",
+    newPassword: "New password",
+    confirmPassword: "Confirm password",
+    currentPasswordWrong: "Current password is incorrect",
+    passwordTooShort: "Password must be at least 6 characters",
+    passwordMismatch: "Passwords do not match",
+    passwordSaved: "Password updated",
+    passwordNeedsLetter: "Password must contain a letter",
+    passwordNeedsDigit: "Password must contain a digit",
+    passwordStrength: "Strength",
+    weak: "Weak",
+    ok: "OK",
+    strong: "Strong",
+    savePassword: "Save password",
+    defaultNote:
+      "Default: class1…class8 (teachers), hm1234 (HM). Change them in Setup.",
+
+    // ── Setup ───────────────────────────────────────────────
+    setupTitle: "Teacher setup",
+    setupSubtitle: "Set your name and password for each class",
+    selectClass: "Select class",
+    teacherNameEn: "Teacher name (English)",
+    teacherNameTa: "Teacher name (Tamil)",
+
+    // ── Attendance pages ────────────────────────────────────
+    attendanceTitle: "Attendance",
+    attendanceSubtitle: "Pick a class to mark attendance",
+    studentsCount: "students",
+    totalStudents: "Total students",
+    present: "Present",
+    absent: "Absent",
+    notMarked: "Not marked",
+    markAllPresent: "Mark all present",
+    clearAll: "Clear all",
+    exportExcel: "Export Excel",
+    searchPlaceholder: "Search by name or roll…",
+    remarksPlaceholder: "Remarks (optional)",
+    saveAttendance: "Save attendance",
+    saved: "Saved ✓",
+    noStudents: "No students found",
+    presentList: "Present students",
+    absentList: "Absent students",
+    unmarkedList: "Not marked students",
+    rollNo: "Roll no",
+    student: "Student",
+    status: "Status",
+    remarks: "Remarks",
+
+    // ── HM dashboard ────────────────────────────────────────
+    hmLogin: "Headmaster login",
+    hmLoginSub: "Enter the HM password to view all classes",
+    hmDashboard: "Headmaster dashboard",
+    hmSubtitle: "See every class at a glance",
+    classWise: "Class-wise summary",
+    exportAll: "Export all classes",
+    noData: "No data for this date",
+    classTeacher: "Class teacher",
+    heartNote: "Today's reflection",
+    heartNoteBody:
+      "{{present}} of {{total}} students present today. Every child matters.",
+
+    // ── Home page (story flow) ──────────────────────────────
+    storyBadge: "Our Story",
+    ctaAttendance: "Mark Attendance",
+    ctaHeart: "Heart of the School",
+    factOfDay: "Fact of the Day",
+    facilitiesTitle: "Facilities",
+    facilitiesSub: "What our school offers",
+    statClasses: "Classes",
+    statStudents: "Students",
+    statTeachers: "Teachers",
+    statYears: "Years of service",
+    infoAddress: "Address",
+    infoTiming: "Timing",
+    infoMedium: "Medium",
+    infoBoard: "Board",
+    addressValue: "Aathinatham, Tamil Nadu",
+    timingValue: "9:00 AM – 4:00 PM",
+    mediumValue: "Tamil & English",
+    boardValue: "State Board",
+
+    // ── Student admin (HM CRUD) ─────────────────────────────
+    studentAdminTitle: "Student Admin",
+    studentAdminSub: "Add, edit, or remove students",
+    addStudent: "Add Student",
+    editStudent: "Edit Student",
+    nameEn: "Name (English)",
+    nameTa: "Name (Tamil)",
+    confirmDelete: "Delete",
+
+    // ── HM Admin panel ──────────────────────────────────────
+    adminTitle: "Admin Panel",
+    adminSub: "Manage students, attendance, teachers & settings",
+    attendanceAdminTitle: "Attendance Admin",
+    attendanceAdminSub: "Edit or delete any class's attendance",
+    teacherAdminTitle: "Teacher Admin",
+    teacherAdminSub: "View teachers and reset passwords",
+    settingsAdminTitle: "Settings",
+    settingsAdminSub: "Change HM password & view activity log",
+    resetPassword: "Reset password",
+    deleteAttendance: "Delete attendance",
+    confirmDeleteAttendance:
+      "Delete this day's attendance for this class?",
+    changeHmPassword: "Change HM password",
+    activityLog: "Activity log",
+    noActivity: "No recent activity",
+
+    // ── Photo upload (Cloudinary) ───────────────────────────
+    changePhoto: "Change photo",
+    dropImage: "Tap or drop image",
+    tapToReplace: "Tap to replace",
+    removePhoto: "Remove photo",
+    uploading: "Uploading…",
+    uploaded: "Uploaded ✓",
+    errorImageType: "Only images allowed",
+    errorImageSize: "Max 5 MB",
+    errorImageGeneric: "Upload failed",
+    photoHint:
+      "Auto-converted to WebP · face-aware 400×400 · stored on Cloudinary",
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  //  தமிழ் (TAMIL)
+  // ═══════════════════════════════════════════════════════════
+  ta: {
+    // ── Navigation / common ─────────────────────────────────
+    home: "முகப்பு",
+    attendance: "வருகை",
+    setup: "அமைப்பு",
+    heart: "பள்ளியின் இதயம்",
+    logout: "வெளியேறு",
+    signIn: "உள்நுழை",
+    save: "சேமி",
+    cancel: "ரத்து",
+    loading: "ஏற்றுகிறது…",
+    backToClasses: "வகுப்புகளுக்குத் திரும்பு",
+    lockExit: "பூட்டி வெளியேறு",
+    setupLink: "கடவுச்சொல் அமைப்பு",
+    open: "திறந்தது",
+    locked: "பூட்டப்பட்டது",
+    optional: "(விருப்பம்)",
+
+    // ── Auth ────────────────────────────────────────────────
+    password: "கடவுச்சொல்",
+    enterPassword: "கடவுச்சொல்லை உள்ளிடவும்",
+    unlock: "திற",
+    wrongPassword: "தவறான கடவுச்சொல்",
+    classLogin: "வகுப்பு உள்நுழைவு",
+    classLoginSub: "தொடர உங்கள் வகுப்பு கடவுச்சொல்லை உள்ளிடவும்",
+    currentPassword: "தற்போதைய கடவுச்சொல்",
+    newPassword: "புதிய கடவுச்சொல்",
+    confirmPassword: "கடவுச்சொல்லை உறுதி செய்",
+    currentPasswordWrong: "தற்போதைய கடவுச்சொல் தவறானது",
+    passwordTooShort: "கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்",
+    passwordMismatch: "கடவுச்சொற்கள் பொருந்தவில்லை",
+    passwordSaved: "கடவுச்சொல் புதுப்பிக்கப்பட்டது",
+    passwordNeedsLetter: "கடவுச்சொல்லில் எழுத்து இருக்க வேண்டும்",
+    passwordNeedsDigit: "கடவுச்சொல்லில் எண் இருக்க வேண்டும்",
+    passwordStrength: "வலிமை",
+    weak: "பலவீனம்",
+    ok: "சரி",
+    strong: "வலிமையானது",
+    savePassword: "கடவுச்சொல்லைச் சேமி",
+    defaultNote:
+      "இயல்புநிலை: class1…class8 (ஆசிரியர்கள்), hm1234 (தலைமை ஆசிரியர்). அமைப்பில் மாற்றவும்.",
+
+    // ── Setup ───────────────────────────────────────────────
+    setupTitle: "ஆசிரியர் அமைப்பு",
+    setupSubtitle:
+      "ஒவ்வொரு வகுப்பிற்கும் பெயர் மற்றும் கடவுச்சொல் அமைக்கவும்",
+    selectClass: "வகுப்பைத் தேர்வு செய்",
+    teacherNameEn: "ஆசிரியர் பெயர் (ஆங்கிலம்)",
+    teacherNameTa: "ஆசிரியர் பெயர் (தமிழ்)",
+
+    // ── Attendance pages ────────────────────────────────────
+    attendanceTitle: "வருகைப் பதிவு",
+    attendanceSubtitle:
+      "வருகை பதிவு செய்ய ஒரு வகுப்பைத் தேர்வு செய்யவும்",
+    studentsCount: "மாணவர்கள்",
+    totalStudents: "மொத்த மாணவர்கள்",
+    present: "வந்துள்ளார்",
+    absent: "வரவில்லை",
+    notMarked: "குறிக்கப்படவில்லை",
+    markAllPresent: "அனைவரும் வந்துள்ளார்",
+    clearAll: "அனைத்தையும் அழி",
+    exportExcel: "Excel பதிவிறக்கம்",
+    searchPlaceholder: "பெயர் அல்லது எண் மூலம் தேடு…",
+    remarksPlaceholder: "குறிப்பு (விருப்பம்)",
+    saveAttendance: "வருகையைச் சேமி",
+    saved: "சேமிக்கப்பட்டது ✓",
+    noStudents: "மாணவர்கள் இல்லை",
+    presentList: "வந்த மாணவர்கள்",
+    absentList: "வராத மாணவர்கள்",
+    unmarkedList: "குறிக்கப்படாத மாணவர்கள்",
+    rollNo: "எண்",
+    student: "மாணவர்",
+    status: "நிலை",
+    remarks: "குறிப்பு",
+
+    // ── HM dashboard ────────────────────────────────────────
+    hmLogin: "தலைமை ஆசிரியர் உள்நுழைவு",
+    hmLoginSub:
+      "அனைத்து வகுப்புகளையும் பார்க்க HM கடவுச்சொல்லை உள்ளிடவும்",
+    hmDashboard: "தலைமை ஆசிரியர் பலகை",
+    hmSubtitle: "ஒவ்வொரு வகுப்பையும் ஒரே பார்வையில் பார்",
+    classWise: "வகுப்பு வாரியான சுருக்கம்",
+    exportAll: "அனைத்து வகுப்புகளையும் பதிவிறக்கு",
+    noData: "இந்த தேதிக்கு தரவு இல்லை",
+    classTeacher: "வகுப்பு ஆசிரியர்",
+    heartNote: "இன்றைய நினைவூட்டல்",
+    heartNoteBody:
+      "இன்று {{total}} மாணவர்களில் {{present}} பேர் வந்துள்ளனர். ஒவ்வொரு குழந்தையும் முக்கியம்.",
+
+    // ── Home page (story flow) ──────────────────────────────
+    storyBadge: "எங்கள் கதை",
+    ctaAttendance: "வருகை பதிவு",
+    ctaHeart: "பள்ளியின் இதயம்",
+    factOfDay: "இன்றைய சுவாரஸ்யம்",
+    facilitiesTitle: "வசதிகள்",
+    facilitiesSub: "எங்கள் பள்ளியில் கிடைக்கும் வசதிகள்",
+    statClasses: "வகுப்புகள்",
+    statStudents: "மாணவர்கள்",
+    statTeachers: "ஆசிரியர்கள்",
+    statYears: "சேவை ஆண்டுகள்",
+    infoAddress: "முகவரி",
+    infoTiming: "நேரம்",
+    infoMedium: "கற்பிக்கும் மொழி",
+    infoBoard: "வாரியம்",
+    addressValue: "ஆத்திநத்தம், தமிழ்நாடு",
+    timingValue: "காலை 9:00 – மாலை 4:00",
+    mediumValue: "தமிழ் & ஆங்கிலம்",
+    boardValue: "மாநில வாரியம்",
+
+    // ── Student admin (HM CRUD) ─────────────────────────────
+    studentAdminTitle: "மாணவர் மேலாண்மை",
+    studentAdminSub: "மாணவர்களைச் சேர், திருத்து, நீக்கு",
+    addStudent: "மாணவரைச் சேர்",
+    editStudent: "மாணவரைத் திருத்து",
+    nameEn: "ஆங்கிலப் பெயர்",
+    nameTa: "தமிழ்ப் பெயர்",
+    confirmDelete: "நிச்சயமாக நீக்க வேண்டுமா?",
+
+    // ── HM Admin panel ──────────────────────────────────────
+    adminTitle: "நிர்வாக பலகை",
+    adminSub:
+      "மாணவர்கள், வருகை, ஆசிரியர்கள் & அமைப்புகளை நிர்வகிக்கவும்",
+    attendanceAdminTitle: "வருகை நிர்வாகம்",
+    attendanceAdminSub:
+      "எந்த வகுப்பின் வருகையையும் திருத்து அல்லது நீக்கு",
+    teacherAdminTitle: "ஆசிரியர் நிர்வாகம்",
+    teacherAdminSub:
+      "ஆசிரியர்களைப் பார், கடவுச்சொற்களை மீட்டமை",
+    settingsAdminTitle: "அமைப்புகள்",
+    settingsAdminSub:
+      "HM கடவுச்சொல்லை மாற்று & செயல்பாட்டு பதிவைப் பார்",
+    resetPassword: "கடவுச்சொல்லை மீட்டமை",
+    deleteAttendance: "வருகையை நீக்கு",
+    confirmDeleteAttendance:
+      "இந்த வகுப்பின் இந்த நாள் வருகையை நீக்க வேண்டுமா?",
+    changeHmPassword: "HM கடவுச்சொல்லை மாற்று",
+    activityLog: "செயல்பாட்டு பதிவு",
+    noActivity: "சமீபத்திய செயல்பாடு இல்லை",
+
+    // ── Photo upload (Cloudinary) ───────────────────────────
+    changePhoto: "புகைப்படத்தை மாற்று",
+    dropImage: "படத்தைத் தட்டவும் அல்லது இழுக்கவும்",
+    tapToReplace: "மாற்ற தட்டவும்",
+    removePhoto: "புகைப்படத்தை நீக்கு",
+    uploading: "பதிவேற்றுகிறது…",
+    uploaded: "பதிவேற்றப்பட்டது ✓",
+    errorImageType: "படங்கள் மட்டுமே அனுமதிக்கப்படும்",
+    errorImageSize: "அதிகபட்சம் 5 MB",
+    errorImageGeneric: "பதிவேற்றம் தோல்வியடைந்தது",
+    photoHint:
+      "தானாக WebP ஆக மாற்றப்படும் · 400×400 · Cloudinary இல் சேமிக்கப்படும்",
+  },
+};
