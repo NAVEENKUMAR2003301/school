@@ -26,7 +26,7 @@ export function auth(roles = null) {
   return (req, res, next) => {
     const header = req.headers.authorization || "";
     const token = header.startsWith("Bearer ") ? header.slice(7) : null;
-    if (!token) return res.status(401).json({ message: "Missing token" });
+    if (!token) return res.status(401).json({ message: "Missing token", code: "AUTH" });
 
     try {
       const payload = verifyAccess(token);
@@ -36,7 +36,7 @@ export function auth(roles = null) {
       req.user = payload;
       next();
     } catch {
-      return res.status(401).json({ message: "Invalid or expired token" });
+      return res.status(401).json({ message: "Invalid or expired token", code: "AUTH" });
     }
   };
 }

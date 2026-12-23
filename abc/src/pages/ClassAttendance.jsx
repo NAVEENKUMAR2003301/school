@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useApp } from "../context/AppContext.jsx";
 import { api } from "../api/index.js";
 import { Icon } from "../components/Icons.jsx";
 import Modal from "../components/Modal.jsx";
-import ClassLogin from "../components/ClassLogin.jsx";
 import CountUp from "../components/CountUp.jsx";
 import Avatar from "../components/Avatar.jsx";
 import { classLabel, prettyDate, todayISO } from "../utils/format.js";
@@ -21,8 +20,6 @@ export default function ClassAttendance() {
     getTeacherToken,
     isUnlocked,
     clearTeacherToken,
-    handleAuthError,
-    tryRefresh,
   } = useApp();
 
   const std = Number(classId);
@@ -37,37 +34,51 @@ export default function ClassAttendance() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState("");
+  const [loadError, setLoadError] = useState("");
+  const toastTimer = useRef(null);
   const [query, setQuery] = useState("");
   const [detail, setDetail] = useState(null);
 
   const token = getTeacherToken(classId);
   const unlocked = isUnlocked(classId);
 
+  // Unsaved marks are kept in this tab, so a logout or refresh never loses them.
+  const draftKey = `draft:${classId}:${date}`;
+
   useEffect(() => {
     if (!unlocked) return;
     let cancelled = false;
     setLoading(true);
+    setLoadError("");
+    setStudents([]);
+    setDraft({});
+    setDirty(false);
     api
       .getAttendance(date, classId, token)
       .then(({ students, records }) => {
         if (cancelled) return;
-        setStudents(students);
-        setDraft(records || {});
-        setDirty(false);
-      })
-      .catch(async (err) => {
-        if (err.status === 401) {
-          const fresh = await tryRefresh(classId);
-          if (!fresh) handleAuthError(classId);
-        } else {
-          console.error(err);
+        let kept = null;
+        try {
+          kept = JSON.parse(sessionStorage.getItem(`draft:${classId}:${date}`));
+        } catch {
+          /* ignore a corrupt draft */
         }
+        setStudents(students);
+        setDraft(kept || records || {});
+        setDirty(!!kept);
       })
+      .catch((err) => !cancelled && setLoadError(err.message))
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
     };
-  }, [classId, date, unlocked, token, handleAuthError, tryRefresh]);
+    // token is left out on purpose: a silent refresh must not reload over edits
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [classId, date, unlocked]);
+
+  useEffect(() => {
+    if (dirty) sessionStorage.setItem(draftKey, JSON.stringify(draft));
+  }, [dirty, draft, draftKey]);
 
   const counts = useMemo(() => {
     let present = 0,
@@ -84,8 +95,8 @@ export default function ClassAttendance() {
 
   const showToast = (msg) => {
     setToast(msg);
-    window.clearTimeout(showToast._t);
-    showToast._t = window.setTimeout(() => setToast(""), 2200);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(""), 2200);
   };
 
   const setStatus = (sid, status) => {
@@ -123,11 +134,11 @@ export default function ClassAttendance() {
     setSaving(true);
     try {
       await api.saveAttendance(date, classId, draft, token);
+      sessionStorage.removeItem(draftKey);
       setDirty(false);
       showToast(t("saved"));
     } catch (err) {
-      if (err.status === 401) handleAuthError(classId);
-      else showToast(err.message);
+      showToast(err.message);
     } finally {
       setSaving(false);
     }
@@ -170,23 +181,8 @@ export default function ClassAttendance() {
     });
   }, [detail, students, draft]);
 
-  if (!unlocked) {
-    return (
-      <div className="mx-auto max-w-md px-4 py-10 sm:py-16">
-        <Link
-          to="/attendance"
-          className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-indigo-600 dark:text-slate-400"
-        >
-          <Icon name="arrow-left" className="h-4 w-4" />
-          {t("backToClasses")}
-        </Link>
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900">
-          <h1 className="mb-4 text-lg font-extrabold">{t("classLogin")}</h1>
-          <ClassLogin classId={classId} onSuccess={() => navigate(0)} />
-        </div>
-      </div>
-    );
-  }
+  // The class page is the single entrance (teacher photo + password).
+  if (!unlocked) return <Navigate to={`/class/${classId}`} replace />;
 
   const statCards = [
     {
@@ -230,7 +226,7 @@ export default function ClassAttendance() {
           />
           <div className="min-w-0">
             <Link
-              to="/attendance"
+              to={`/class/${classId}`}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition-colors hover:text-indigo-600 dark:text-slate-400"
             >
               <Icon name="arrow-left" className="h-3.5 w-3.5" />
@@ -266,6 +262,12 @@ export default function ClassAttendance() {
           </motion.button>
         </div>
       </div>
+
+      {loadError && (
+        <p className="mt-4 rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
+          {loadError}
+        </p>
+      )}
 
       {/* Stats */}
       <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
@@ -454,7 +456,7 @@ export default function ClassAttendance() {
           </p>
           <motion.button
             onClick={handleSave}
-            disabled={!dirty || saving}
+            disabled={!dirty || saving || loading}
             whileTap={{ scale: 0.97 }}
             animate={
               dirty
@@ -470,7 +472,7 @@ export default function ClassAttendance() {
             className="ml-auto inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Icon name="save" className="h-4 w-4" />
-            {saving ? "Saving…" : t("saveAttendance")}
+            {saving ? t("loading") : t("saveAttendance")}
           </motion.button>
         </div>
       </div>

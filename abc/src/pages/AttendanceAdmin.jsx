@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "../context/AppContext.jsx";
 import { api } from "../api/index.js";
 import { Icon } from "../components/Icons.jsx";
@@ -14,12 +14,18 @@ export default function AttendanceAdmin() {
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
   const [hasAny, setHasAny] = useState(false);
+  const request = useRef(0);
 
   const load = async () => {
     setLoading(true);
     setMsg("");
+    setStudents([]);
+    setRecords({});
+    setHasAny(false);
+    const id = ++request.current;
     try {
       const res = await api.getAttendance(date, classId, hmToken);
+      if (id !== request.current) return; // a newer date/class was picked
       setStudents(res.students || []);
       setRecords(res.records || {});
       const any = Object.values(res.records || {}).some(
@@ -27,9 +33,9 @@ export default function AttendanceAdmin() {
       );
       setHasAny(any);
     } catch (e) {
-      setMsg(e.message);
+      if (id === request.current) setMsg(e.message);
     } finally {
-      setLoading(false);
+      if (id === request.current) setLoading(false);
     }
   };
 
@@ -205,7 +211,7 @@ export default function AttendanceAdmin() {
       <div className="mt-5 flex flex-wrap gap-2">
         <button
           onClick={handleSave}
-          disabled={saving}
+          disabled={saving || loading || students.length === 0}
           className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-700 disabled:opacity-60"
         >
           <Icon name="save" className="h-4 w-4" />

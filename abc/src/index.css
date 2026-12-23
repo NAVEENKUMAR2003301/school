@@ -100,3 +100,49 @@ input[type="number"] {
   background-size: 200% 100%;
   animation: shimmer 2s infinite linear;
 }
+
+/* ── Theme: ocean teal. Re-colours every indigo/violet class in one place. ── */
+@theme {
+  --color-indigo-50: #effcf9;
+  --color-indigo-100: #d0f7ee;
+  --color-indigo-200: #a3eddf;
+  --color-indigo-300: #6bdcca;
+  --color-indigo-400: #36c2b2;
+  --color-indigo-500: #16a598;
+  --color-indigo-600: #0c7f77;
+  --color-indigo-700: #0f6761;
+  --color-indigo-800: #11524f;
+  --color-violet-400: #4bb8e8;
+  --color-violet-500: #1f9bd4;
+  --color-violet-600: #147bb0;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  }
+}
+
+/* ── Animated border ─────────────────────────────────────── */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.glow-border {
+  position: relative;
+  padding: 3px;
+  background: conic-gradient(from var(--angle), #16a598, #1f9bd4, #fbbf24, #16a598);
+  animation: spin-border 5s linear infinite;
+}
+@keyframes spin-border {
+  to { --angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-border,
+  .animate-shimmer,
+  .animate-pulse-slow {
+    animation: none;
+  }
+}

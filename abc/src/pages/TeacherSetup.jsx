@@ -38,7 +38,7 @@ export default function TeacherSetup() {
     setNameTa(cls?.teacherName?.ta || "");
     setCurPwd(""); setNewPwd(""); setConfirmPwd("");
     setMsg({ type: "", text: "" });
-  }, [cls?.teacherName?.en, cls?.teacherName?.ta]);
+  }, [classId, cls?.teacherName?.en, cls?.teacherName?.ta]);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -78,15 +78,6 @@ export default function TeacherSetup() {
     <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <h1 className="text-2xl font-extrabold sm:text-3xl">{t("setupTitle")}</h1>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t("setupSubtitle")}</p>
-
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mt-4 flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
-      >
-        <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0" />
-        {t("defaultNote")}
-      </motion.div>
 
       <form onSubmit={submit} className="mt-5 space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900">
         <div>

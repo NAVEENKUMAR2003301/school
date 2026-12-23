@@ -1,21 +1,15 @@
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useApp } from "../context/AppContext.jsx";
 import { Icon } from "../components/Icons.jsx";
-import Modal from "../components/Modal.jsx";
-import ClassLogin from "../components/ClassLogin.jsx";
 import Avatar from "../components/Avatar.jsx";
 import { classLabel } from "../utils/format.js";
 
 export default function Attendance() {
   const { t, lang, classes, classesLoading, isUnlocked } = useApp();
   const navigate = useNavigate();
-  const [selected, setSelected] = useState(null);
-
   const handleClick = (id) => {
-    if (isUnlocked(id)) navigate(`/attendance/${id}`);
-    else setSelected(id);
+    navigate(isUnlocked(id) ? `/attendance/${id}` : `/class/${id}`);
   };
 
   return (
@@ -104,7 +98,8 @@ export default function Attendance() {
                   <Avatar
                     name={teacherDisplay}
                     photo={c.teacherPhoto || ""}
-                    size="sm"
+                    size="lg"
+                    ring
                   />
                   <span className="truncate text-xs text-slate-500 dark:text-slate-400">
                     {c.teacherName?.[lang] || "—"}
@@ -121,24 +116,6 @@ export default function Attendance() {
         </motion.div>
       )}
 
-      <Modal
-        open={!!selected}
-        onClose={() => setSelected(null)}
-        title={t("classLogin")}
-        subtitle={t("classLoginSub")}
-        size="sm"
-      >
-        {selected && (
-          <ClassLogin
-            classId={selected}
-            onSuccess={() => {
-              const id = selected;
-              setSelected(null);
-              navigate(`/attendance/${id}`);
-            }}
-          />
-        )}
-      </Modal>
     </div>
   );
 }

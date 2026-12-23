@@ -1,4 +1,3 @@
-import * as XLSX from "xlsx";
 
 /**
  * exportSheets(filename, sheets)
@@ -7,12 +6,13 @@ import * as XLSX from "xlsx";
  *
  * Creates an .xlsx workbook and triggers a browser download.
  */
-export function exportSheets(filename, sheets) {
+export async function exportSheets(filename, sheets) {
   if (!Array.isArray(sheets) || sheets.length === 0) {
     console.warn("exportSheets: no sheets provided");
     return;
   }
 
+  const XLSX = await import("xlsx");
   const wb = XLSX.utils.book_new();
 
   for (const s of sheets) {
@@ -32,7 +32,7 @@ export function exportSheets(filename, sheets) {
     // Sheet names: max 31 chars, no \ / ? * [ ] :
     const safeName = String(s.name || "Sheet")
       .slice(0, 31)
-      .replace(/[\\/?*\[\]:]/g, " ")
+      .replace(/[\\/?*[\]:]/g, " ")
       .trim() || "Sheet";
 
     XLSX.utils.book_append_sheet(wb, ws, safeName);

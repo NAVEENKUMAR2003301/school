@@ -8,6 +8,7 @@ import {
 } from "react";
 import { dict } from "../i18n/dict.js";
 import { api } from "../api/index.js";
+import { setRefresher } from "../api/client.js";
 
 const AppContext = createContext(null);
 
@@ -169,35 +170,39 @@ export function AppProvider({ children }) {
     setHmRefresh(null);
   }, []);
 
-  // ── Clear token on 401 ────────────────────────────────────
-  const handleAuthError = useCallback(
-    (classId) => {
-      if (classId) clearTeacherToken(classId);
-      else clearHm();
-    },
-    [clearTeacherToken, clearHm]
-  );
-
-  // ── Silent refresh using stored refresh token ─────────────
-  const tryRefresh = useCallback(
-    async (classId) => {
+  // ── Silent refresh, used by every API call ────────────────
+  useEffect(() => {
+    let pending = {};
+    setRefresher((oldToken) => {
+      let who;
       try {
-        const rt = classId ? teacherRefresh[classId] : hmRefresh;
-        if (!rt) return null;
-        const { accessToken } = await api.refresh(rt);
-        if (classId) {
-          setTeacherTokens((p) => ({ ...p, [classId]: accessToken }));
-        } else {
-          setHmToken(accessToken);
-        }
-        return accessToken;
+        const part = oldToken.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+        who = JSON.parse(atob(part));
       } catch {
-        handleAuthError(classId);
         return null;
       }
-    },
-    [teacherRefresh, hmRefresh, handleAuthError]
-  );
+      const classId = who.role === "teacher" ? String(who.classId) : null;
+      const key = classId || "hm";
+      pending[key] ||= (async () => {
+        const rt = classId ? getJSON("teacherRefresh", {})[classId] : localStorage.getItem("hmRefresh");
+        const logout = () => (classId ? clearTeacherToken(classId) : clearHm());
+        if (!rt) {
+          logout();
+          return null;
+        }
+        try {
+          const { accessToken } = await api.refresh(rt);
+          if (classId) setTeacherTokens((p) => ({ ...p, [classId]: accessToken }));
+          else setHmToken(accessToken);
+          return accessToken;
+        } catch (e) {
+          if (e.status === 401) logout(); // a network blip must not log anyone out
+          return null;
+        }
+      })().finally(() => delete pending[key]);
+      return pending[key];
+    });
+  }, [clearTeacherToken, clearHm]);
 
   // ── Context value ─────────────────────────────────────────
   const value = useMemo(
@@ -226,10 +231,6 @@ export function AppProvider({ children }) {
       setHmAuth,
       hmAuth: !!hmToken,
       clearHm,
-
-      // helpers
-      handleAuthError,
-      tryRefresh,
     }),
     [
       theme,
@@ -248,8 +249,6 @@ export function AppProvider({ children }) {
       hmToken,
       setHmAuth,
       clearHm,
-      handleAuthError,
-      tryRefresh,
     ]
   );
 

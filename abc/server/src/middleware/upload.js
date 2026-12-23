@@ -33,34 +33,23 @@ export const upload = multer({
   },
 });
 
-export async function uploadImage(buffer, folder = "school-portal") {
+// Square crop for faces; large uncropped-ratio images for the school gallery.
+const PRESETS = {
+  avatar: { width: 400, height: 400, crop: "fill", gravity: "auto" },
+  wide: { width: 1600, height: 1600, crop: "limit" },
+};
+
+export async function uploadImage(buffer, folder = "school-portal", preset = "avatar") {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
       {
         folder,
         format: "webp",
-        transformation: [
-          {
-            width: 400,
-            height: 400,
-            crop: "fill",
-            gravity: "auto",
-          },
-          {
-            quality: "auto:best",
-          },
-        ],
+        transformation: [PRESETS[preset], { quality: "auto:good" }],
       },
       (err, result) => {
         if (err) return reject(err);
-        resolve({
-          url: result.secure_url,
-          publicId: result.public_id,
-          width: result.width,
-          height: result.height,
-          bytes: result.bytes,
-          format: result.format,
-        });
+        resolve({ url: result.secure_url, publicId: result.public_id });
       }
     );
     stream.end(buffer);

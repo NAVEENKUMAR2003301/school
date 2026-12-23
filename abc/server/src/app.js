@@ -1,4 +1,5 @@
 import express from "express";
+import "express-async-errors"; // send errors from async routes to the handler below
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
@@ -9,6 +10,7 @@ import teacherRoutes from "./routes/teachers.js";
 import studentRoutes from "./routes/students.js";
 import attendanceRoutes from "./routes/attendance.js";
 import settingRoutes from "./routes/settings.js";
+import mediaRoutes from "./routes/media.js";
 import uploadRoutes from "./routes/upload.js";
 import { apiLimiter } from "./middleware/rateLimit.js";
 
@@ -57,6 +59,7 @@ app.use("/api/students", studentRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/settings", settingRoutes);
 app.use("/api/upload", uploadRoutes);
+app.use("/api/media", mediaRoutes);
 
 // 404
 app.use((req, res) =>
@@ -86,6 +89,10 @@ app.use((err, _req, res, _next) => {
     return res.status(400).json({ message: err.message });
   }
 
+  if (err.code === 11000) {
+    return res.status(409).json({ message: "Roll number already exists in class" });
+  }
+
   const m = String(err.message || "");
   if (
     m.includes("not supported") ||
@@ -101,7 +108,7 @@ app.use((err, _req, res, _next) => {
   }
 
   const status = err.status || 500;
-  res.status(status).json({ message: err.message || "Server error" });
+  res.status(status).json({ message: status < 500 ? err.message : "Server error" });
 });
 
 export default app;

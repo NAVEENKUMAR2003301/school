@@ -30,14 +30,17 @@ export default function StudentAdmin() {
     }
   };
 
-  useEffect(() => { if (hmAuth) load(classId); }, [classId, hmAuth, hmToken]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (hmAuth) load(classId); }, [classId, hmAuth]);
 
   const openCreate = () => {
     setEditing("new");
+    setMsg("");
     setForm({ roll: "", en: "", ta: "" });
   };
   const openEdit = (s) => {
     setEditing(s._id);
+    setMsg("");
     setForm({ roll: String(s.roll), en: s.name.en, ta: s.name.ta });
   };
 
@@ -196,6 +199,7 @@ export default function StudentAdmin() {
             onChange={(e) => setForm({ ...form, ta: e.target.value })}
             placeholder={t("nameTa")}
             className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950" />
+          {msg && <p className="text-xs font-bold text-rose-600">{msg}</p>}
           <motion.button whileTap={{ scale: 0.97 }} type="submit"
             className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 transition-colors hover:bg-indigo-700">
             {t("save")}

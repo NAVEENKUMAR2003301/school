@@ -22,14 +22,12 @@ router.post(
       const student = await Student.findById(req.params.id);
       if (!student) return res.status(404).json({ message: "Student not found" });
 
-      // Delete old image if exists
-      if (student.photo?.publicId) {
-        await deleteImage(student.photo.publicId);
-      }
+      const oldId = student.photo?.publicId;
 
       const result = await uploadImage(req.file.buffer, "school-portal/students");
       student.photo = { url: result.url, publicId: result.publicId };
       await student.save();
+      await deleteImage(oldId); // only after the new photo is safely stored
 
       await logAction(req, "student_photo_upload", `student:${student._id}`);
       res.json({ student });
@@ -77,13 +75,11 @@ router.post(
       const teacher = await Teacher.findOne({ classId });
       if (!teacher) return res.status(404).json({ message: "Teacher not found" });
 
-      if (teacher.photo?.publicId) {
-        await deleteImage(teacher.photo.publicId);
-      }
-
+      const oldId = teacher.photo?.publicId;
       const result = await uploadImage(req.file.buffer, "school-portal/teachers");
       teacher.photo = { url: result.url, publicId: result.publicId };
       await teacher.save();
+      await deleteImage(oldId); // only after the new photo is safely stored
 
       await logAction(req, "teacher_photo_upload", `class:${classId}`);
       res.json({

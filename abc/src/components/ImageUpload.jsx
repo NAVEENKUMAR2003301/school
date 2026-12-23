@@ -2,6 +2,7 @@ import { useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Icon } from "./Icons.jsx";
 import Avatar from "./Avatar.jsx";
+import { shrinkImage } from "../utils/image.js";
 
 function getImageDimensions(file) {
   return new Promise((resolve, reject) => {
@@ -80,7 +81,10 @@ export default function ImageUpload({
     return "";
   };
 
-  const handleFile = async (file) => {
+  const handleFile = async (picked) => {
+    const file = picked.type.startsWith("image/") && picked.type !== "image/gif" && picked.type !== "image/svg+xml"
+      ? await shrinkImage(picked)
+      : picked;
     const v = await validate(file);
     if (v) {
       setError(v);

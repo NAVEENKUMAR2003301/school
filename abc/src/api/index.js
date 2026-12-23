@@ -12,13 +12,33 @@ export const api = {
   refresh: (refreshToken) =>
     apiRequest("/auth/refresh", { method: "POST", body: { refreshToken } }),
 
+  // School photos + headmaster profile
+  getMedia: () => apiRequest("/media"),
+  addGalleryPhoto: (file, caption, token) => {
+    const fd = new FormData();
+    fd.append("en", caption?.en || "");
+    fd.append("ta", caption?.ta || "");
+    fd.append("photo", file);
+    return apiRequest("/media/gallery", { method: "POST", body: fd, token });
+  },
+  deleteGalleryPhoto: (id, token) =>
+    apiRequest(`/media/gallery/${id}`, { method: "DELETE", token }),
+  saveHmName: (name, token) => apiRequest("/media/hm", { method: "PUT", body: name, token }),
+  uploadHmPhoto: (file, token) => {
+    const fd = new FormData();
+    fd.append("photo", file);
+    return apiRequest("/media/hm/photo", { method: "POST", body: fd, token });
+  },
+  deleteHmPhoto: (token) => apiRequest("/media/hm/photo", { method: "DELETE", token }),
+
   // Teachers
+  listTeachers: (token) => apiRequest("/teachers", { token }),
   updateTeacher: (classId, payload) =>
     apiRequest(`/teachers/${classId}`, { method: "PUT", body: payload }),
-  resetTeacherPassword: (classId, newPassword, token) =>
+  resetTeacher: (classId, payload, token) =>
     apiRequest(`/teachers/${classId}/reset`, {
       method: "POST",
-      body: { newPassword },
+      body: payload,
       token,
     }),
 

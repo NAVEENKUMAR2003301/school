@@ -3,6 +3,22 @@ export const dict = {
   //  ENGLISH
   // ═══════════════════════════════════════════════════════════
   en: {
+    hmTitle: "Headmaster",
+    hmMessage: "Every child is welcome here. We learn, play and grow together.",
+    teachersTitle: "Our teachers",
+    teachersSub: "Tap a teacher to open the class page",
+    galleryTitle: "School photos",
+    gallerySub: "Moments from our school",
+    galleryEmpty: "School photos will appear here soon.",
+    managePhotos: "Manage photos",
+    mediaAdminTitle: "School photos & HM",
+    mediaAdminSub: "Add school photos and the headmaster's photo",
+    teacherPhotosLink: "Teacher photos are changed in Teacher Admin",
+    captionEn: "Caption (English)",
+    captionTa: "Caption (Tamil)",
+    addPhotos: "Tap or drop photos (you can choose many)",
+    confirmRemovePhoto: "Remove this photo?",
+    changeDefaultPwd: "You are using the default password. Tap here to change it.",
     // ── Navigation / common ─────────────────────────────────
     home: "Home",
     attendance: "Attendance",
@@ -41,8 +57,6 @@ export const dict = {
     ok: "OK",
     strong: "Strong",
     savePassword: "Save password",
-    defaultNote:
-      "Default: class1…class8 (teachers), hm1234 (HM). Change them in Setup.",
 
     // ── Setup ───────────────────────────────────────────────
     setupTitle: "Teacher setup",
@@ -155,6 +169,22 @@ export const dict = {
   //  தமிழ் (TAMIL)
   // ═══════════════════════════════════════════════════════════
   ta: {
+    hmTitle: "தலைமை ஆசிரியர்",
+    hmMessage: "இங்கு ஒவ்வொரு குழந்தையும் வரவேற்கப்படுகிறது. நாம் ஒன்றாகக் கற்று, விளையாடி, வளர்கிறோம்.",
+    teachersTitle: "எங்கள் ஆசிரியர்கள்",
+    teachersSub: "வகுப்புப் பக்கத்தைத் திறக்க ஆசிரியரைத் தொடவும்",
+    galleryTitle: "பள்ளிப் படங்கள்",
+    gallerySub: "எங்கள் பள்ளியின் தருணங்கள்",
+    galleryEmpty: "பள்ளிப் படங்கள் விரைவில் இங்கு இடம்பெறும்.",
+    managePhotos: "படங்களை நிர்வகிக்க",
+    mediaAdminTitle: "பள்ளிப் படங்கள் & தலைமை ஆசிரியர்",
+    mediaAdminSub: "பள்ளிப் படங்களையும் தலைமை ஆசிரியர் படத்தையும் சேர்க்கவும்",
+    teacherPhotosLink: "ஆசிரியர் படங்களை ஆசிரியர் நிர்வாகத்தில் மாற்றலாம்",
+    captionEn: "தலைப்பு (ஆங்கிலம்)",
+    captionTa: "தலைப்பு (தமிழ்)",
+    addPhotos: "படங்களைத் தேர்ந்தெடுக்கவும் (பல படங்கள்)",
+    confirmRemovePhoto: "இந்தப் படத்தை நீக்கவா?",
+    changeDefaultPwd: "இயல்புநிலை கடவுச்சொல் பயன்பாட்டில் உள்ளது. மாற்ற இங்கு தொடவும்.",
     // ── Navigation / common ─────────────────────────────────
     home: "முகப்பு",
     attendance: "வருகை",
@@ -193,8 +223,6 @@ export const dict = {
     ok: "சரி",
     strong: "வலிமையானது",
     savePassword: "கடவுச்சொல்லைச் சேமி",
-    defaultNote:
-      "இயல்புநிலை: class1…class8 (ஆசிரியர்கள்), hm1234 (தலைமை ஆசிரியர்). அமைப்பில் மாற்றவும்.",
 
     // ── Setup ───────────────────────────────────────────────
     setupTitle: "ஆசிரியர் அமைப்பு",

@@ -41,6 +41,7 @@ export default function SettingsAdmin() {
       setCur("");
       setNext("");
       setConfirm("");
+      sessionStorage.removeItem("hmDefaultPwd");
       setMsg({ type: "success", text: t("passwordSaved") });
       loadLogs();
     } catch (e) {

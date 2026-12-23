@@ -7,14 +7,6 @@ import { body, param, handleValidation } from "../middleware/validate.js";
 
 const router = Router();
 
-const toMap = (records) => {
-  const map = {};
-  for (const r of records || []) {
-    map[String(r.studentId)] = { status: r.status, remarks: r.remarks || "" };
-  }
-  return map;
-};
-
 // GET /api/attendance/:date/:classId
 router.get(
   "/:date/:classId",
@@ -71,6 +63,13 @@ router.put(
           remarks: String(r.remarks || "").slice(0, 200),
         };
       });
+
+      // Keep history for students who have since been removed.
+      const existing = await Attendance.findOne({ date: req.params.date, classId });
+      const activeIds = new Set(students.map((s) => String(s._id)));
+      for (const r of existing?.records || []) {
+        if (!activeIds.has(String(r.studentId))) records.push(r);
+      }
 
       await Attendance.findOneAndUpdate(
         { date: req.params.date, classId },
@@ -146,7 +145,7 @@ router.get(
       }
       return {
         classId: t.classId,
-        teacher: { name: t.name },
+        teacher: { name: t.name, photo: t.photo },
         students,
         records,
         present,

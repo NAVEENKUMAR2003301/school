@@ -8,31 +8,11 @@ import {
   verifyRefresh,
   logAction,
 } from "../middleware/auth.js";
+import { lockStatus, bumpAttempts } from "../utils/lock.js";
 import { loginLimiter } from "../middleware/rateLimit.js";
 import { handleValidation, body } from "../middleware/validate.js";
 
 const router = Router();
-
-const MAX_ATTEMPTS = Number(process.env.MAX_LOGIN_ATTEMPTS || 5);
-const LOCK_MIN = Number(process.env.LOCKOUT_MINUTES || 15);
-
-function lockStatus(attempts) {
-  if (!attempts) return { locked: false };
-  if (attempts.lockedUntil && attempts.lockedUntil > new Date()) {
-    return { locked: true, until: attempts.lockedUntil };
-  }
-  return { locked: false };
-}
-function bumpAttempts(obj) {
-  const count = (obj?.count || 0) + 1;
-  if (count >= MAX_ATTEMPTS) {
-    return {
-      count,
-      lockedUntil: new Date(Date.now() + LOCK_MIN * 60 * 1000),
-    };
-  }
-  return { count, lockedUntil: null };
-}
 
 // POST /api/auth/teacher/login
 router.post(
@@ -107,6 +87,7 @@ router.post(
     res.json({
       accessToken: signAccess(payload),
       refreshToken: signRefresh(payload),
+      usingDefaultPassword: password === (process.env.HM_DEFAULT_PASSWORD || "hm1234"),
     });
   }
 );

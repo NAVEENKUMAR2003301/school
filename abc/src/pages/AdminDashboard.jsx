@@ -26,6 +26,13 @@ export default function AdminDashboard() {
 
   const cards = [
     {
+      to: "/admin/photos",
+      label: t("mediaAdminTitle"),
+      desc: t("mediaAdminSub"),
+      icon: "camera",
+      tone: "indigo",
+    },
+    {
       to: "/admin/students",
       label: t("studentAdminTitle"),
       desc: t("studentAdminSub"),
@@ -73,6 +80,12 @@ export default function AdminDashboard() {
           <p className="text-sm text-slate-600 dark:text-slate-400">{t("adminSub")}</p>
         </div>
       </div>
+
+      {sessionStorage.getItem("hmDefaultPwd") && (
+        <Link to="/admin/settings" className="mt-4 block rounded-xl bg-amber-50 px-3 py-2.5 text-sm font-bold text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
+          {t("changeDefaultPwd")}
+        </Link>
+      )}
 
       <motion.div
         className="mt-6 grid gap-3 sm:grid-cols-2"

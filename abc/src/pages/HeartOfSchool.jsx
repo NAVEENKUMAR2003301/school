@@ -15,9 +15,7 @@ export default function HeartOfSchool() {
     hmToken,
     setHmAuth,
     hmAuth,
-    handleAuthError,
     clearHm,
-    tryRefresh,
   } = useApp();
 
   const [pwd, setPwd] = useState("");
@@ -41,16 +39,12 @@ export default function HeartOfSchool() {
       const res = await api.getAttendanceSummary(date, hmToken);
       setData(res.data || []);
     } catch (e) {
-      if (e.status === 401) {
-        const fresh = await tryRefresh();
-        if (!fresh) handleAuthError();
-      } else {
-        console.error(e);
-      }
+      console.error(e);
+      setData([]);
     } finally {
       setLoading(false);
     }
-  }, [date, hmAuth, hmToken, handleAuthError, tryRefresh]);
+  }, [date, hmAuth, hmToken]);
 
   useEffect(() => {
     loadData();
@@ -75,7 +69,8 @@ export default function HeartOfSchool() {
     setBusy(true);
     setErr("");
     try {
-      const { accessToken, refreshToken } = await api.hmLogin(pwd);
+      const { accessToken, refreshToken, usingDefaultPassword } = await api.hmLogin(pwd);
+      sessionStorage.setItem("hmDefaultPwd", usingDefaultPassword ? "1" : "");
       setHmAuth(accessToken, refreshToken);
       setPwd("");
     } catch (e) {
@@ -85,7 +80,7 @@ export default function HeartOfSchool() {
     }
   };
 
-  const handleExportAll = () => {
+  const handleExportAll = async () => {
     const sheets = data.map((c) => ({
       name: classLabel(c.classId, lang),
       rows: [
@@ -101,7 +96,7 @@ export default function HeartOfSchool() {
         ]),
       ],
     }));
-    exportSheets(`school-attendance-${date}.xlsx`, sheets);
+    await exportSheets(`school-attendance-${date}.xlsx`, sheets);
     showToast(t("exportAll") + " ✓");
   };
 
@@ -155,9 +150,6 @@ export default function HeartOfSchool() {
               <Icon name="shield" className="h-4 w-4" />
               {busy ? "…" : t("signIn")}
             </motion.button>
-            <p className="pt-1 text-center text-[11px] text-slate-400">
-              {t("defaultNote")}
-            </p>
           </form>
         </motion.div>
       </div>

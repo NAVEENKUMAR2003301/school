@@ -2,6 +2,8 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import Teacher from "../models/Teacher.js";
 import { auth, logAction } from "../middleware/auth.js";
+import { loginLimiter } from "../middleware/rateLimit.js";
+import { lockStatus, bumpAttempts } from "../utils/lock.js";
 import {
   body,
   classIdParam,
@@ -19,6 +21,7 @@ router.get("/", auth(["hm"]), async (_req, res) => {
     teachers: teachers.map((t) => ({
       classId: t.classId,
       name: t.name,
+      photo: t.photo,
       isActive: t.isActive,
       lockedUntil: t.loginAttempts?.lockedUntil || null,
       attemptCount: t.loginAttempts?.count || 0,
@@ -31,6 +34,7 @@ router.get("/", auth(["hm"]), async (_req, res) => {
 // PUT /api/teachers/:classId  (public — currentPassword is the auth)
 router.put(
   "/:classId",
+  loginLimiter,
   classIdParam(),
   body("name.en").optional().isString().isLength({ max: 80 }),
   body("name.ta").optional().isString().isLength({ max: 80 }),
@@ -44,11 +48,19 @@ router.put(
       const teacher = await Teacher.findOne({ classId });
       if (!teacher) return res.status(404).json({ message: "Class not found" });
 
-      if (teacher.passwordHash) {
-        const ok = await bcrypt.compare(currentPassword || "", teacher.passwordHash);
-        if (!ok)
-          return res.status(401).json({ message: "Current password is incorrect" });
+      const lock = lockStatus(teacher.loginAttempts);
+      if (lock.locked) {
+        return res.status(429).json({ message: "Account locked. Try later.", until: lock.until });
       }
+      const ok = await bcrypt.compare(String(currentPassword || ""), teacher.passwordHash);
+      if (!ok) {
+        teacher.loginAttempts = bumpAttempts(teacher.loginAttempts);
+        await teacher.save();
+        await logAction(req, "teacher_update_failed", `class:${classId}`);
+        return res.status(401).json({ message: "Current password is incorrect" });
+      }
+      teacher.loginAttempts = { count: 0, lockedUntil: null };
+
       if (newPassword) {
         teacher.passwordHash = await bcrypt.hash(newPassword, 12);
         teacher.loginAttempts = { count: 0, lockedUntil: null };

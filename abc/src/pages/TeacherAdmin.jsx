@@ -15,15 +15,14 @@ export default function TeacherAdmin() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({ en: "", ta: "", pwd: "" });
   const [msg, setMsg] = useState("");
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [photoTarget, setPhotoTarget] = useState(null);
 
   const load = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/teachers", {
-        headers: { Authorization: `Bearer ${hmToken}` },
-      }).then((r) => r.json());
+      const res = await api.listTeachers(hmToken);
       setTeachers(res.teachers || []);
     } catch (e) {
       setMsg(e.message);
@@ -40,6 +39,7 @@ export default function TeacherAdmin() {
   const openEdit = (tc) => {
     setEditing(tc.classId);
     setForm({ en: tc.name?.en || "", ta: tc.name?.ta || "", pwd: "" });
+    setError("");
     setMsg("");
   };
 
@@ -47,20 +47,17 @@ export default function TeacherAdmin() {
     e.preventDefault();
     setBusy(true);
     setMsg("");
+    setError("");
     try {
       const payload = { name: { en: form.en.trim(), ta: form.ta.trim() } };
       if (form.pwd) payload.newPassword = form.pwd;
-      await fetch(`/api/teachers/${editing}/reset`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${hmToken}` },
-        body: JSON.stringify(payload),
-      });
+      await api.resetTeacher(editing, payload, hmToken);
       await load();
       await refreshClasses();
       setEditing(null);
       setMsg(t("saved"));
     } catch (e) {
-      setMsg(e.message);
+      setError(e.data?.errors?.[0]?.msg || e.message);
     } finally {
       setBusy(false);
     }
@@ -204,6 +201,7 @@ export default function TeacherAdmin() {
               className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
+          {error && <p className="text-xs font-bold text-rose-600">{error}</p>}
           <button
             type="submit"
             disabled={busy}
