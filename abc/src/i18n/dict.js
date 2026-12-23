@@ -118,7 +118,7 @@ export const dict = {
     infoMedium: "Medium",
     infoBoard: "Board",
     addressValue: "Aathinatham, Tamil Nadu",
-    timingValue: "9:00 AM – 4:00 PM",
+    timingValue: "9:10 AM – 4:10 PM",
     mediumValue: "Tamil & English",
     boardValue: "State Board",
 
